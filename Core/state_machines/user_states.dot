@@ -1,0 +1,24 @@
+// Definition of Finite State Machine using DOT language at https://graphviz.org/doc/info/lang.html
+
+digraph user_states	// Namespace of the FSM
+{
+    // List of states with handlers for (entry, occupy, exit)
+
+	uninit [style=invis]							// Prior to FSM initialisation, nothing useful done in this state
+	presleep [comment="entry,occupy"]
+    sleep [comment="entry,occupy"]
+    counting [comment="occupy"]
+    complete [comment="entry,occupy"]
+    
+	// List each state transition -> with it's label for the event causing it
+
+    uninit->presleep								// Always unlabelled
+	sleep->counting [label="button_pressed"]
+	sleep->presleep [label="cancel_pressed"]
+	presleep->sleep[label="presleep_complete"]
+	presleep->counting[label="button_pressed"]
+	counting->counting [label="button_pressed"]
+	counting->presleep [label="cancel_pressed"]
+	counting->complete [label="timed_out"]
+	complete->presleep [label="tune_completed"]
+}
